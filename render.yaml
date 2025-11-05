@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: nirvana-backend
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DB_HOST
+        value: your-mysql-service-name
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        value: drug_inventory_2
+      - key: DB_PORT
+        value: "3306"
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: EMAIL_ADDRESS
+        value: nirvanahealthchain@gmail.com
+      - key: EMAIL_PASSWORD
+        sync: false
+      - key: FLASK_ENV
+        value: production
+      - key: CORS_ORIGINS
+        value: "*"
